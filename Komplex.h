@@ -12,12 +12,16 @@ class Complex {
     public:
         Complex(double r, double f);
 
-        double real() const;
-        double fake() const;
+        Complex(const Complex& other);
+    
+        Complex& operator=(const Complex& other);
 
-        bool isreal() const;
-        bool isfake() const;
-        bool iscomplex() const;
+        double getReal() const;
+        double getFake() const;
+
+        bool isReal() const;
+        bool isFake() const;
+        bool isComplex() const;
 
         bool operator==(const Complex& rhs) const;
         Complex operator+(const Complex& rhs) const;
@@ -30,15 +34,10 @@ class Complex {
         Complex& operator/=(const Complex& rhs) const;
         Complex operator%(const Complex& rhs) const;
         Complex& operator%=(const Complex& rhs) const;
-}
+};
 
 Complex ksqrt(double input);
 
-std::ostream& operator<<(std::ostream& lhs, const NeuralVector& rhs) {
-    lhs << "[" << rhs[0];
-    for (int i = 1; i < rhs.getSize(); i++) {
-        lhs << ", " << rhs[i];
-    }
-    lhs << "]";
-    return lhs;
-}
+std::ostream& operator<<(std::ostream& lhs, const Complex& rhs)
+
+#endif
