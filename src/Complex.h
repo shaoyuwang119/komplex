@@ -1,5 +1,5 @@
-#ifndef KOMPLEX_H
-#define KOMPLEX_H
+#ifndef COMPLEX_H
+#define COMPLEX_H
 
 #include <iostream>
 #include <cmath>

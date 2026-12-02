@@ -1,4 +1,4 @@
-#include "Komplex.h"
+#include "Complex.h"
 
 Complex::Complex(double r, double f) {
     real = r;
