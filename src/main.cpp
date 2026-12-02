@@ -10,7 +10,7 @@ int main () {
     std::cout << "Hello World" << std::endl;
 
     std::cout << "Factorial test " << Factorial(5) << std::endl;
-  
+
     Complex a(5.0,6.0),b;
 
     std::cout << "Enter b: ";
@@ -44,6 +44,7 @@ int main () {
     cout << "The sin is: " << sin(z1) << "\n";
 
     /* other function testing */
+    /*
     cout << "\n------ OTHER FUNCTION TESTING ------\n\n";
     cout << "The real part is: " << real(a) << "\n";
     cout << "The imaginary part is: " << imag(a) << "\n";
@@ -75,4 +76,5 @@ int main () {
     cout << "The asech is: " << asech(a) << "\n";
     cout << "The acoth is: " << acoth(a) << "\n";
     cout << "The complex number rotated by pi/6 radians is: " << rotate(a, PI/6) << "\n";
+    */
 }
