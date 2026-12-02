@@ -1,7 +1,7 @@
 /*
 
   Compile with: g++ main.cpp ../src/fac.cpp catch_amalgamated
-  Run with ./a.out
+  Runn with ./a.out
 
 */
 
@@ -9,8 +9,8 @@
 //#define CATCH_CONFIG_RUNNER
 //#define CATCH_AMALGAMATED_CUSTOM_MAIN
 #include <iostream>
-#include "..\tests\catch_amalgamated.hpp"
-#include "..\src\fac.h"
+#include "catch_amalgamated.hpp"
+#include "../src/fac.h"
 using namespace std;
 
 #ifdef CATCH_AMALGAMATED_CUSTOM_MAIN
