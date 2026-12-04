@@ -32,18 +32,18 @@ class Complex {
 
     /**
      * Returns the real part of complex number
-     * @param com The complex number to find the real part of
+     * @param z The complex number to find the real part of
      * @return complex.real
      * @author ___________
      */
-    friend double real(Complex);
+    friend double real(Complex z);
     /**
      * Returns the imaginary part of complex number
-     * @param com The complex number to find the real part of
+     * @param z The complex number to find the real part of
      * @return complex.imaginary
      * @author _________
      */
-    friend double imag(Complex);
+    friend double imag(Complex z);
     
     friend std::ostream& operator<<(std::ostream& lhs, const Complex& rhs);
     friend std::istream& operator>>(std::istream& lhs, const Complex& rhs);
@@ -76,35 +76,35 @@ class Complex {
      * @return the absolute value of com
      * @author ____________
      */
-    friend double abs(Complex);
+    friend double abs(Complex z);
   
-    friend double arg(const Complex);
-    friend Complex conj(const Complex);
-    friend double imag(const Complex&);
-    friend double norm(const Complex);
+    friend double imag(const Complex& z);
+    friend double real(const Complex& z);
+    friend double arg(const Complex z);
+    friend Complex conj(const Complex z);
+    friend double norm(const Complex z);
     friend Complex polar(double mag, double ang=0.0);
-    friend double real(const Complex&);
   
     //------------------------------------- TRIG LIBRARY FUNCTIONS -------------------------------------------
-    friend Complex acos(const Complex);
-    friend Complex asin(const Complex);
-    friend Complex atan(const Complex);
-    friend Complex cos(const Complex);
-    friend Complex cosh(const Complex);
-    friend Complex exp(const Complex);
-    friend Complex log(const Complex);
-    friend Complex log10(const Complex);
+    friend Complex acos(const Complex z);
+    friend Complex asin(const Complex z);
+    friend Complex atan(const Complex z);
+    friend Complex cos(const Complex z);
+    friend Complex cosh(const Complex z);
+    friend Complex exp(const Complex z);
+    friend Complex log(const Complex z);
+    friend Complex log10(const Complex z);
 
     friend Complex pow(double b, const Complex exp);
     friend Complex pow(const Complex b, int exp);
     friend Complex pow(const Complex b, double exp);
     friend Complex pow(const Complex b, const Complex exp);
 
-    friend Complex sin(const Complex);
-    friend Complex sinh(const Complex);
-    friend Complex sqrt(const Complex);
-    friend Complex tan(const Complex);
-    friend Complex tanh(const Complex);
+    friend Complex sin(const Complex z);
+    friend Complex sinh(const Complex z);
+    friend Complex sqrt(const Complex z);
+    friend Complex tan(const Complex z);
+    friend Complex tanh(const Complex z);
   
   
 }; // Complex class declaration
