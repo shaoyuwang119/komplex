@@ -13,6 +13,7 @@ Modified : 12/2/2026
 #define COMPLASA_H
 
 #include <iostream>
+#include <complex>
 #include <cmath>
 
 using namespace std;
