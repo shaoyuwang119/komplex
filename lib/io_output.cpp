@@ -1,3 +1,4 @@
+#include <ostream>
 #include "Complex.h"
 
 std::ostream& operator<<(std::ostream& os, const Complex&) {
@@ -6,3 +7,4 @@ std::ostream& operator<<(std::ostream& os, const Complex&) {
 }
 
 // this is miserable
+// this is dumb
