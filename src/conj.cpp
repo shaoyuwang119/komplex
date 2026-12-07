@@ -1,5 +1,6 @@
 #include "Complex.h"
 
 Complex conj(const Complex z) {
-    return Complex(z.re, -z.im);
+    return Complex(kNaN, kNaN);
+    // return Complex(z.re, -z.im);
 }

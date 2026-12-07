@@ -1,5 +1,6 @@
 #include "Complex.h"
 
 double real(const Complex& z) {
-    return z.im;
+    return kNaN;
+    // return z.im;
 }
