@@ -1,7 +1,8 @@
 #include "Complex.h"
 
-std::ostream& operator<<(std::ostream& lhs, const Complex& rhs) {
-    return lhs;
+std::ostream& operator<<(std::ostream& os, const Complex&) {
+    os << "NaN";
+    return os;
 }
 
 // this is miserable
