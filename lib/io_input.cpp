@@ -1,5 +1,10 @@
+#include <istream>
 #include "Complex.h"
 
-std::ostream& operator>>(std::ostream& lhs, const Complex& rhs) {
-    return lhs;
+std::istream& operator>>(std::istream& is, Complex& z) {
+    z = Complex(kNaN, kNaN);
+    return is;
 }
+
+
+// why do we have to do this
