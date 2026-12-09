@@ -14,16 +14,21 @@ target_compile_options(complasa PRIVATE -Wall -Wextra)
 add_library(fac STATIC src/fac.cpp)
 target_include_directories(fac PUBLIC src)
 
-# Catch2 Unit Testing Framework
+# Program: CompLASA runner
+add_executable(complasa_runner src/complasa_runner.cpp)
+target_link_libraries(complasa_runner PRIVATE complasa fac)
+
+# Library: Catch2 (not ours, so no warning flags)
 add_library(catch2_amalgamated STATIC tests/catch_amalgamated.cpp)
 target_include_directories(catch2_amalgamated PUBLIC tests)
 
-# Test Runner Executable (includes both complasa_runner.cpp and tests/main.cpp)
-add_executable(complasa_tests 
-    src/complasa_runner.cpp
-    tests/main.cpp
-)
+# Program: all unit tests. One test_*.cpp per function in tests/
+file(GLOB TEST_SOURCES CONFIGURE_DEPENDS tests/test_*.cpp)
+add_executable(complasa_tests ${TEST_SOURCES})
 target_link_libraries(complasa_tests PRIVATE complasa fac catch2_amalgamated)
 
+target_compile_options(complasa_tests PRIVATE -Wall -Wextra)
+
+# Register with CTest
 enable_testing()
 add_test(NAME all_unit_tests COMMAND complasa_tests)
