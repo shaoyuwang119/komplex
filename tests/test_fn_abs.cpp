@@ -1,3 +1,4 @@
+// Vaughn certificate of bs and whismy wtf is happening i think this works
 #include "test_helpers.h"
 
 TEST_CASE("abs computes the magnitude", "[abs]") {
