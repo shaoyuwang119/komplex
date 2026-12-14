@@ -1,5 +1,5 @@
 #include "Complex.h"
-
+// Vaughn & Shaoyu
 #include <complex>
 
 Complex sqrt(const Complex& z) {
