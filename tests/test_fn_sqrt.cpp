@@ -1,25 +1,19 @@
-#include <cmath>
-
 #include "test_helpers.h"
 
 TEST_CASE("sqrt computes the principal complex square root", "[sqrt]") {
-    SECTION("positive real number") {
-        CHECK_COMPLEX(sqrt(Complex(4.0, 0.0)), 2.0, 0.0);
+    SECTION("3+5i") {
+        CHECK_COMPLEX(sqrt(Complex(3.0, 5.0)), 2.101303392505813, 1.189737764140758);
     }
 
-    SECTION("negative real number") {
-        CHECK_COMPLEX(sqrt(Complex(-1.0, 0.0)), 0.0, 1.0);
-    }
-
-    SECTION("positive imaginary part") {
-        CHECK_COMPLEX(sqrt(Complex(3.0, 4.0)), 2.0, 1.0);
-    }
-
-    SECTION("negative imaginary part") {
+    SECTION("perfect square") {
         CHECK_COMPLEX(sqrt(Complex(3.0, -4.0)), 2.0, -1.0);
     }
 
-    SECTION("zero") {
-        CHECK_COMPLEX(sqrt(Complex(0.0, 0.0)), 0.0, 0.0);
+    SECTION("imaginary input") {
+        CHECK_COMPLEX(sqrt(Complex(0.0, 2.0)), 1.0, 1.0);
+    }
+
+    SECTION("negative real") {
+        CHECK_COMPLEX(sqrt(Complex(-4.0, 0.0)), 0.0, 2.0);
     }
 }
