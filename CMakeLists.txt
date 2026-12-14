@@ -28,7 +28,7 @@ target_compile_options(complasa PRIVATE -Wall -Wextra)
 # ---- Driver program -----------------------------------------------------
 if(COMPLASA_BUILD_RUNNER AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/complasa_runner.cpp)
   add_executable(complasa_runner src/complasa_runner.cpp)
-  target_link_libraries(complasa_runner PRIVATE complasa)
+  target_link_libraries(complasa_runner PRIVATE complasa fac)
   target_compile_options(complasa_runner PRIVATE -Wall -Wextra)
 endif()
 
