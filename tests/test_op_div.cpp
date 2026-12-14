@@ -1,6 +1,6 @@
 #include "test_helpers.h"
 
-TEST_CASE("operator/ divides real and imaginary parts", "[division]") {
+TEST_CASE("operator/ divides real and imaginary parts", "[div]") {
     SECTION("two complex numbers") {
         Complex a(5.0, 6.0), b(3.0, -4.0);      // Arrange
         Complex result = a/b;                    // Act

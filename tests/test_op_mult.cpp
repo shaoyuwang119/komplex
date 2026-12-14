@@ -1,6 +1,6 @@
 #include "test_helpers.h"
 
-TEST_CASE("operator* multiplies real and imaginary parts", "[multiply]") { //(5+6i) * (3-4i)
+TEST_CASE("operator* multiplies real and imaginary parts", "[mult]") { //(5+6i) * (3-4i)
 
     SECTION("two complex numbers") {
         Complex a(5.0, 6.0), b(3.0, -4.0);      // Arrange

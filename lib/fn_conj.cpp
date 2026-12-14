@@ -2,7 +2,7 @@
 #include "Complex.h"
 
 // Complex conjugate: conj(a + bi) = a - bi
-Complex conj(const Complex&, const Complex&) {
+Complex conj(const Complex& z) {
     return Complex(kNaN, kNaN);
 }
 

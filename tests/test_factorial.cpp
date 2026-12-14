@@ -37,7 +37,7 @@ TEST_CASE("Quick Catch2 test on Factorial", "[Factorial]")
   REQUIRE(Factorial(2) == 2);
   REQUIRE(Factorial(3) == 6);
   REQUIRE(Factorial(4) == 24);
-  REQUIRE(Factorial(5) == 1);
+  REQUIRE(Factorial(5) == 120);
 }
 // */
 #endif  //ifndef CATCH_AMALGAMATED_CUSTOM_MAIN

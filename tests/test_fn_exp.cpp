@@ -1,5 +1,4 @@
 #include "test_helpers.h"
-#include <numbers>
 
 TEST_CASE("function exp raises e to a complex power", "[exponent]") { 
 
@@ -12,6 +11,7 @@ TEST_CASE("function exp raises e to a complex power", "[exponent]") {
         CHECK_COMPLEX(exp(Complex(0.0,0.0)), 1.0, 0.0);
     }
     SECTION("euler") { 
-        CHECK_COMPLEX(exp(Complex(0.0, std::numbers::pi)), -1.0, 0.0);
+        constexpr double PI = 3.14159265358979323846;
+        CHECK_COMPLEX(exp(Complex(0.0, PI)), -1.0, 0.0);
     }
 }
