@@ -1,5 +1,9 @@
 #include "Complex.h"
+#include <complex>
 
-Complex sqrt(const Complex& z) {
-    return Complex(kNaN, kNaN);
+// shaoyu
+Complex sqrt(const Complex& rhs) {
+    std::complex<double> z(rhs.re(), rhs.im());
+    std::complex<double> res = std::sqrt(z);
+    return Complex(res.real(), res.imag());
 }
