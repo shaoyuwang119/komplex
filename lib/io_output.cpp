@@ -1,19 +1,20 @@
 #include <ostream>
+#include <cmath>
 #include "Complex.h"
 
 std::ostream& operator<<(std::ostream& os, const Complex& z) {
-    if (z.re() == NaN || ze.im() == NaN) {
+    if (std::isnan(z.re()) || std::isnan(z.im())) {
         os << "NaN";
         return os;
     }
-    
+
     os << z.re();
-    
+
     if (z.im() >= 0) {
         os << "+";
     }
-    
-    os << ze.im() << "i";
+
+    os << z.im() << "i";
     return os;
 }
 
