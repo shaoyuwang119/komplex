@@ -1,6 +1,8 @@
 #include "Complex.h"
+#include <cmath>
 
-// STUB: returns NaN until Lab 3.
-Complex exp(const Complex&) {
-    return Complex(kNaN, kNaN);
+// exp(a + bi) = e^a * (cos b + i sin b)
+Complex exp(const Complex& z) {
+    const double r = std::exp(z.re());
+    return Complex(r * std::cos(z.im()), r * std::sin(z.im()));
 }
