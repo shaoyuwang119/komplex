@@ -2,7 +2,7 @@
 
 #include <cmath>
 #include <limits>
-
+// this sucks
 Complex log(const Complex& z) {
     const double magnitude = std::hypot(z.re(), z.im());
     if (magnitude == 0.0) {
