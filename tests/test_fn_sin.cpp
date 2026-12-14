@@ -3,7 +3,7 @@
 TEST_CASE("function sin calculates sin of complex number", "[sin]") { 
 
     SECTION("3 + 5i") {
-        Complex a(5.0, 6.0);      // Arrange
+        Complex a(3.0, 5.0);      // Arrange
         Complex result = sin(a);                // Act
         CHECK_COMPLEX(result, 10.4725085, -73.4606217);      // Assert
     }

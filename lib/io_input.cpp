@@ -4,7 +4,7 @@
 std::istream& operator>>(std::istream& is, Complex& z) {
     double re, mag;
     char sign, letter;
-    if (!(is >> re >> sign >> mag >> letter) || (sign != '+' || sign != '-')|| (letter != 'i')) {
+    if (!(is >> re >> sign >> mag >> letter) || (sign != '+' && sign != '-')|| (letter != 'i')) {
         is.setstate(std::ios::failbit);
         return is;
     }
