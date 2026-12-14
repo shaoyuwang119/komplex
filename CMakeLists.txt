@@ -3,32 +3,47 @@ project(CompLASAlib VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Library: Complex (Lab 2 stubs, Lab 3 real code). One .cpp per function in lib/
+# Debug unless the caller picks a build type. "make release" picks Release.
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Debug)
+endif()
+
+option(COMPLASA_BUILD_TESTS  "Build the Catch2 unit tests" ON)
+option(COMPLASA_BUILD_RUNNER "Build the driver program"    ON)
+
+# ---- Library: factorial (Lab 1) -----------------------------------------
+add_library(fac STATIC src/fac.cpp)
+target_include_directories(fac PUBLIC src)
+target_compile_options(fac PRIVATE -Wall -Wextra)
+
+# ---- Library: Complex (the production library) --------------------------
+# One .cpp per function in lib/. A new file is found on the next configure.
 file(GLOB COMPLASA_SOURCES CONFIGURE_DEPENDS lib/*.cpp)
 add_library(complasa STATIC ${COMPLASA_SOURCES})
 target_include_directories(complasa PUBLIC include)
 target_compile_options(complasa PRIVATE -Wall -Wextra)
 
-# Fac library from src/
-add_library(fac STATIC src/fac.cpp)
-target_include_directories(fac PUBLIC src)
+# ---- Driver program -----------------------------------------------------
+if(COMPLASA_BUILD_RUNNER AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/src/complasa_runner.cpp)
+  add_executable(complasa_runner src/complasa_runner.cpp)
+  target_link_libraries(complasa_runner PRIVATE complasa)
+  target_compile_options(complasa_runner PRIVATE -Wall -Wextra)
+endif()
 
-# Program: CompLASA runner
-add_executable(complasa_runner src/complasa_runner.cpp)
-target_link_libraries(complasa_runner PRIVATE complasa fac)
+# ---- Unit tests (off in the production build) ---------------------------
+if(COMPLASA_BUILD_TESTS)
+  # Catch2 is not our code, so no warning flags here.
+  add_library(catch2_amalgamated STATIC tests/catch_amalgamated.cpp)
+  target_include_directories(catch2_amalgamated PUBLIC tests)
 
-# Library: Catch2 (not ours, so no warning flags)
-add_library(catch2_amalgamated STATIC tests/catch_amalgamated.cpp)
-target_include_directories(catch2_amalgamated PUBLIC tests)
+  # Every tests/test_*.cpp joins the test program.
+  file(GLOB TEST_SOURCES CONFIGURE_DEPENDS tests/test_*.cpp)
+  add_executable(complasa_tests ${TEST_SOURCES})
+  target_link_libraries(complasa_tests PRIVATE complasa fac catch2_amalgamated)
+  target_compile_options(complasa_tests PRIVATE -Wall -Wextra)
 
-# Program: all unit tests. One test_*.cpp per function in tests/
-file(GLOB TEST_SOURCES CONFIGURE_DEPENDS tests/test_*.cpp)
-add_executable(complasa_tests ${TEST_SOURCES})
-target_link_libraries(complasa_tests PRIVATE complasa fac catch2_amalgamated)
-
-target_compile_options(complasa_tests PRIVATE -Wall -Wextra)
-
-# Register with CTest
-enable_testing()
-add_test(NAME all_unit_tests COMMAND complasa_tests)
+  enable_testing()
+  add_test(NAME all_unit_tests COMMAND complasa_tests)
+endif()
