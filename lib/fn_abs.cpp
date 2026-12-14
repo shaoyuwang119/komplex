@@ -1,6 +1,7 @@
 #include "Complex.h"
 
-// STUB: returns NaN until Lab 3.
-double abs(const Complex&) {
-    return kNaN;
+#include <cmath>
+
+double abs(const Complex& z) {
+    return std::hypot(z.re(), z.im());
 }
