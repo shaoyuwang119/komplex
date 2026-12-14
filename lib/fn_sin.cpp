@@ -1,5 +1,8 @@
 #include "Complex.h"
+#include <complex>
 
-Complex sin(const Complex& z) {
-    return Complex(kNaN, kNaN);
+Complex sin(const Complex& rhs) {
+    std::complex<double> z(rhs.re(), rhs.im());
+    std::complex<double> res = std::sin(z);
+    return Complex(res.real(), res.imag());
 }
